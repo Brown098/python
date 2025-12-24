@@ -111,7 +111,7 @@ def get_cpu_info():
         "min_frequency": f"{psutil.cpu_freq().min:.2f}MHz" if psutil.cpu_freq() else "N/A",
         "current_frequency": f"{psutil.cpu_freq().current:.2f}MHz" if psutil.cpu_freq() else "N/A",
         "cpu_usage_per_core": [f"{percentage}%" for percentage in psutil.cpu_percent(percpu=True, interval=1)[:psutil.cpu_count(logical=False)]],  # 只显示物理核心的使用率
-        "total_cpu_usage": f"{psutil.cpu_percent(interval=1)}%",
+        "total_cpu_usage": f"{psutil.cpu_percent(interval=0.1)}%",
         "cpu_frequency_per_core": cpu_freq_per_core
     }
     return cpu_info
@@ -239,7 +239,7 @@ def get_processes():
 def get_system_status():
     """获取系统整体状态"""
     # CPU使用率
-    cpu_percent = psutil.cpu_percent(interval=1)
+    cpu_percent = psutil.cpu_percent(interval=None)
     
     # 内存使用情况
     memory = psutil.virtual_memory()
